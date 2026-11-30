@@ -5,6 +5,8 @@ const days = ["2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","
 const cells = (meal) => `<tr><th><strong>${meal}</strong></th>${days.map((_, i) => `<td><p class="medium">메뉴${i}&amp;국<br>800kcal/30g</p></td>`).join("")}</tr>`;
 const fixture = `<table class="week_menu_tbl"><thead><tr><th></th>${days.map(day => `<th><p class="regular">(${day})</p></th>`).join("")}</tr></thead><tbody>${cells("아침")}${cells("점심")}${cells("저녁")}</tbody></table>`;
 assert.equal(parseWeek(fixture)[2].meals.점심, "메뉴2&국\n800kcal/30g");
+const unpaddedFixture = fixture.replaceAll(/\(2026-11-(\d+)\)/g, (_, day) => `(2026-12-${Number(day) - 15})`);
+assert.deepEqual(parseWeek(unpaddedFixture).map((day) => day.date), ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07"]);
 
 const originalFetch = globalThis.fetch;
 let upstreamCalls = 0;

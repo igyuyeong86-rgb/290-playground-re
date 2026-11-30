@@ -22,7 +22,8 @@ export function parseWeek(html) {
   const table = html.match(/<table\b[^>]*class=["'][^"']*week_menu_tbl[^"']*["'][^>]*>([\s\S]*?)<\/table>/i)?.[1];
   if (!table) throw new Error("학교 식단 표를 찾을 수 없습니다.");
   const head = table.match(/<thead[^>]*>([\s\S]*?)<\/thead>/i)?.[1] ?? "";
-  const dates = [...head.matchAll(/\((\d{4}-\d{2}-\d{2})\)/g)].map((match) => match[1]);
+  const dates = [...head.matchAll(/\((\d{4})-(\d{1,2})-(\d{1,2})\)/g)]
+    .map(([, year, month, day]) => `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`);
   if (dates.length !== 7) throw new Error("식단 날짜를 읽을 수 없습니다.");
   const days = dates.map((date) => ({ date, meals: {} }));
   const body = table.match(/<tbody[^>]*>([\s\S]*?)<\/tbody>/i)?.[1] ?? "";
